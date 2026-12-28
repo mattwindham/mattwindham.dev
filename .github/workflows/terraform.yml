@@ -18,6 +18,8 @@ permissions:
 env:
   AWS_REGION: us-east-1
   TF_WORKING_DIR: terraform/site
+  # Logs and PR comments are public, so email addresses are stripped from output
+  REDACT: 's/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/[email redacted]/g'
   AWS_ROLE_ARN: arn:aws:iam::${{ vars.AWS_ACCOUNT_ID }}:role/github-actions-resume-site
 
 jobs:
@@ -33,6 +35,8 @@ jobs:
           aws-region: ${{ env.AWS_REGION }}
 
       - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_wrapper: false
 
       - name: Terraform fmt
         run: terraform fmt -check
@@ -47,8 +51,8 @@ jobs:
         working-directory: ${{ env.TF_WORKING_DIR }}
 
       - name: Terraform plan
-        id: plan
-        run: terraform plan -no-color -input=false
+        shell: bash
+        run: terraform plan -no-color -input=false 2>&1 | sed -uE "$REDACT" | tee "$RUNNER_TEMP/plan.txt"
         working-directory: ${{ env.TF_WORKING_DIR }}
 
       - name: Comment plan on PR
@@ -56,7 +60,10 @@ jobs:
         if: always()
         with:
           script: |
-            const output = `#### Terraform Plan (\`terraform/site\`)\n<details><summary>Show plan</summary>\n\n\`\`\`\n${{ steps.plan.outputs.stdout }}\n\`\`\`\n\n</details>`;
+            const fs = require('fs');
+            const planFile = `${process.env.RUNNER_TEMP}/plan.txt`;
+            const plan = fs.existsSync(planFile) ? fs.readFileSync(planFile, 'utf8') : 'No plan was produced. See the workflow log.';
+            const output = `#### Terraform Plan (\`terraform/site\`)\n<details><summary>Show plan</summary>\n\n\`\`\`\n${plan}\n\`\`\`\n\n</details>`;
             github.rest.issues.createComment({
               issue_number: context.issue.number,
               owner: context.repo.owner,
@@ -77,11 +84,14 @@ jobs:
           aws-region: ${{ env.AWS_REGION }}
 
       - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_wrapper: false
 
       - name: Terraform init
         run: terraform init -input=false
         working-directory: ${{ env.TF_WORKING_DIR }}
 
       - name: Terraform apply
-        run: terraform apply -auto-approve -input=false
+        shell: bash
+        run: terraform apply -no-color -auto-approve -input=false 2>&1 | sed -uE "$REDACT"
         working-directory: ${{ env.TF_WORKING_DIR }}
