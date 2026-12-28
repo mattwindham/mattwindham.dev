@@ -23,7 +23,7 @@ Independent Terraform stages, each with its own state:
 | Stage | What it does | State |
 |---|---|---|
 | `terraform/bootstrap/` | Creates the S3 bucket that holds remote Terraform state | local (one-time - can't store the state bucket's own creation inside itself) |
-| `terraform/site/` | Private S3 bucket + CloudFront distribution serving the site, plus the `/admin` visitor-log dashboard | remote, S3 native locking |
+| `terraform/site/` | Private S3 bucket + CloudFront distribution serving the site | remote, S3 native locking |
 | `terraform/github-oidc/` | OIDC trust + IAM role so GitHub Actions can deploy without stored credentials | remote, S3 native locking |
 | `terraform/billing-alert/` | Account-wide AWS Budget that emails an alert if monthly cost crosses a threshold | remote, S3 native locking |
 

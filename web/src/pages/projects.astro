@@ -8,14 +8,14 @@ const projects = [
 			"This site — a personal portfolio and blog built on AWS. Static site generated with Astro, served via CloudFront with S3 as the origin. Infrastructure managed entirely in Terraform, deployed via GitHub Actions with branch protection and environment-gated approvals.",
 		stack: ["Astro", "AWS", "Terraform", "CloudFront", "S3", "Lambda", "GitHub Actions"],
 		url: "https://mattwindham.dev",
-		repo: "https://github.com/fattswindstorm/mattwindham.dev",
+		repo: "https://github.com/mattwindham/mattwindham.dev",
 	},
 	{
 		name: "On-demand EKS + ArgoCD demo",
 		description:
 			"A full-lifecycle GitOps pipeline: an admin-triggered EKS cluster running ArgoCD deploys a containerized copy of this site, with anonymous read-only dashboard access. No idle spend — the cluster is created and destroyed per session, with a scheduled nightly teardown as a hard cost safety net independent of manual action. Built to go deeper on the Kubernetes/GitOps side while studying for KCNA.",
 		stack: ["EKS", "ArgoCD", "Helm", "Kubernetes", "Terraform", "GitHub Actions", "Docker"],
-		repo: "https://github.com/fattswindstorm/mattwindham.dev/tree/main/terraform/eks-demo",
+		repo: "https://github.com/mattwindham/mattwindham.dev/tree/main/terraform/eks-demo",
 	},
 ];
 

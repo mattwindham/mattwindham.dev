@@ -290,19 +290,6 @@ data "aws_iam_policy_document" "eks_demo_lifecycle_permissions" {
     actions   = ["sts:GetCallerIdentity"]
     resources = ["*"]
   }
-
-  statement {
-    sid    = "ClusterStatusWrite"
-    effect = "Allow"
-    actions = [
-      "dynamodb:PutItem",
-    ]
-    # Table lives in the persistent stack (terraform/site/, see
-    # cluster_control.tf) - referenced by its stable, known ARN rather than
-    # a remote-state read, since only the ARN (not any other site-stack
-    # detail) is needed here.
-    resources = ["arn:aws:dynamodb:${var.aws_region}:${data.aws_caller_identity.current.account_id}:table/site-eks-demo-status"]
-  }
 }
 
 resource "aws_iam_role_policy" "eks_demo_lifecycle_permissions" {

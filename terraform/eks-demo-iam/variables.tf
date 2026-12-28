@@ -7,7 +7,7 @@ variable "aws_region" {
 variable "github_repo" {
   description = "GitHub repo allowed to assume the eks-demo lifecycle role, as owner/name"
   type        = string
-  default     = "fattswindstorm/mattwindham.dev"
+  default     = "mattwindham/mattwindham.dev"
 }
 
 variable "cluster_name" {

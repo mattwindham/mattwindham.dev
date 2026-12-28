@@ -6,7 +6,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com/fattswindstorm/mattwindham.dev.git
+    repoURL: https://github.com/mattwindham/mattwindham.dev.git
     targetRevision: main
     path: k8s/demo-site
   destination:

@@ -78,4 +78,4 @@ That last point is worth calling out. It's easy to add an "emergency bypass" for
 
 The two-checkpoint flow for every change: PR (CI runs, code is on record) → merge → environment approval (explicit deploy confirmation). Neither step can be skipped.
 
-All source for this site is on [GitHub](https://github.com/fattswindstorm/mattwindham.dev).
+All source for this site is on [GitHub](https://github.com/mattwindham/mattwindham.dev).

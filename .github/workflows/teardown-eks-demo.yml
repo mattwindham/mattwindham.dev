@@ -23,7 +23,6 @@ env:
   AWS_ROLE_ARN: arn:aws:iam::${{ vars.AWS_ACCOUNT_ID }}:role/github-actions-eks-demo-lifecycle
   TF_WORKING_DIR: terraform/eks-demo
   CLUSTER_NAME: eks-demo
-  DYNAMODB_STATUS_TABLE: site-eks-demo-status
   DEMO_HOST: demo.mattwindham.dev
   ARGOCD_HOST: argocd-demo.mattwindham.dev
 
@@ -130,20 +129,3 @@ jobs:
         if: steps.check.outputs.exists == 'true'
         run: terraform destroy -auto-approve -input=false
         working-directory: ${{ env.TF_WORKING_DIR }}
-
-      - name: Record status=idle
-        if: success()
-        run: |
-          aws dynamodb put-item --table-name "$DYNAMODB_STATUS_TABLE" --item '{"id": {"S": "cluster"}, "status": {"S": "idle"}}'
-
-      - name: Record status=error on failure
-        if: failure()
-        run: |
-          aws dynamodb put-item --table-name "$DYNAMODB_STATUS_TABLE" --item "$(cat <<EOF
-          {
-            "id": {"S": "cluster"},
-            "status": {"S": "error"},
-            "workflow_run_id": {"S": "${{ github.run_id }}"}
-          }
-          EOF
-          )" || true
