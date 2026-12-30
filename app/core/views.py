@@ -279,7 +279,7 @@ PROJECTS = [
         ),
         "stack": ["Django", "PostgreSQL", "AWS", "Terraform", "ECS Fargate", "CloudFront", "GitHub Actions"],
         "url": "https://mattwindham.dev",
-        "repo": "https://github.com/fattswindstorm/mattwindham.dev",
+        "repo": "https://github.com/mattwindham/mattwindham.dev",
     },
     {
         "name": "On-demand EKS + ArgoCD demo",
@@ -293,7 +293,7 @@ PROJECTS = [
         ),
         "stack": ["EKS", "ArgoCD", "Helm", "Kubernetes", "Terraform", "GitHub Actions", "Docker"],
         "url": None,
-        "repo": "https://github.com/fattswindstorm/mattwindham.dev/tree/main/terraform/eks-demo",
+        "repo": "https://github.com/mattwindham/mattwindham.dev/tree/main/terraform/eks-demo",
     },
 ]
 

@@ -5,7 +5,7 @@ variable "aws_region" {
 }
 
 variable "github_repo" {
-  description = "GitHub repo allowed to assume the CI/CD role, as owner/name"
+  description = "GitHub repo allowed to assume the role, as owner@owner_id/name@repo_id (the immutable OIDC subject format GitHub uses since the account rename)"
   type        = string
-  default     = "fattswindstorm/mattwindham.dev"
+  default     = "mattwindham@4109787/mattwindham.dev@1278465113"
 }

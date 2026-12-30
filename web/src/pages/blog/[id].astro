@@ -15,7 +15,7 @@ const { Content } = await render(post);
 const fmt = new Intl.DateTimeFormat('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 ---
 
-<Layout requireAuth title={`${post.data.title} — Matthew Windham`} description={post.data.description}>
+<Layout title={`${post.data.title} — Matthew Windham`} description={post.data.description}>
 	<main>
 		<div class="wrap">
 			<article>

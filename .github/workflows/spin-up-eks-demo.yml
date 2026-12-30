@@ -18,7 +18,6 @@ env:
   CLUSTER_NAME: eks-demo
   ALB_CONTROLLER_CHART_VERSION: "1.8.2"
   ARGOCD_CHART_VERSION: "7.7.11"
-  DYNAMODB_STATUS_TABLE: site-eks-demo-status
   DEMO_HOST: demo.mattwindham.dev
   ARGOCD_HOST: argocd-demo.mattwindham.dev
 
@@ -120,30 +119,3 @@ jobs:
           EOF
           )"
           done
-
-      - name: Record status=active
-        if: success()
-        run: |
-          aws dynamodb put-item --table-name "$DYNAMODB_STATUS_TABLE" --item "$(cat <<EOF
-          {
-            "id": {"S": "cluster"},
-            "status": {"S": "active"},
-            "demo_url": {"S": "https://$DEMO_HOST"},
-            "argocd_url": {"S": "https://$ARGOCD_HOST"},
-            "ready_at": {"S": "$(date -u +%Y-%m-%dT%H:%M:%SZ)"},
-            "workflow_run_id": {"S": "${{ github.run_id }}"}
-          }
-          EOF
-          )"
-
-      - name: Record status=error on failure
-        if: failure()
-        run: |
-          aws dynamodb put-item --table-name "$DYNAMODB_STATUS_TABLE" --item "$(cat <<EOF
-          {
-            "id": {"S": "cluster"},
-            "status": {"S": "error"},
-            "workflow_run_id": {"S": "${{ github.run_id }}"}
-          }
-          EOF
-          )" || true

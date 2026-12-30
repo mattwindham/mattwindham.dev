@@ -68,4 +68,4 @@ The one manual step in the whole setup was domain registration — Amazon Regist
 
 If I were starting fresh, I'd evaluate whether Cloudflare's free tier is worth the DNS migration for the additional WAF and bot protection. At this traffic level it's hard to justify the complexity, but it's a straightforward tradeoff.
 
-The full source is on [GitHub](https://github.com/fattswindstorm/mattwindham.dev).
+The full source is on [GitHub](https://github.com/mattwindham/mattwindham.dev).
